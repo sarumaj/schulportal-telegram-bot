@@ -1,6 +1,8 @@
 FROM python:3.15-slim AS base
 
-FROM base as builder
+FROM base AS builder
+# apt without a terminal: no debconf front end to try first (a build argument, not in the image).
+ARG DEBIAN_FRONTEND=noninteractive
 
 # Needed to compile pycairo (and other native deps)
 RUN apt-get update && apt-get install -y --no-install-recommends \
