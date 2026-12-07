@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+## 0.0.12 - 2026-12-07
+
+### Fixed
+
+- **docker:** apt without a terminal in the image build
+
+### Dependencies
+
+- update dependency tornado to v6.6.2
+- update dependency cachetools to v8.0.5
+- update dependency reportlab to v5.1.3
+- update dependency multidict to v7
+- update dependency soupsieve to v4 [security]
+
 ## 0.0.11 - 2026-11-30
 
 ### Dependencies
