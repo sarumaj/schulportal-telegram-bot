@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+## 0.0.13 - 2026-12-14
+
+### Dependencies
+
+- update dependency cryptography to v51.0.1
+- update all non-major dependencies
+
 ## 0.0.12 - 2026-12-07
 
 ### Fixed
