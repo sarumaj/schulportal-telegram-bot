@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+## 0.0.14 - 2026-12-21
+
+### Dependencies
+
+- update all non-major dependencies
+- update dependency urllib3 to v2.8.1
+- update dependency soupsieve to v4.1.5
+- update dependency idna to v3.22
+
 ## 0.0.13 - 2026-12-14
 
 ### Dependencies
