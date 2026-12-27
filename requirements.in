@@ -1,0 +1,14 @@
+# What the bot imports itself; requirements.txt is compiled from this file by pip-compile
+# (pip-tools, README.md, Dependencies), with every package the image installs pinned and hashed.
+# The web server for Telegram's updates (webhook.py) and the portal's requests (portal.py).
+aiohttp
+# The portal's pages (portal.py).
+beautifulsoup4
+# config.env (config.py).
+python-dotenv
+# The sessions' cache (portalbot.py).
+expiringdict
+# ChatGPT's answers (portalbot.py, imported as pychatgpt).
+chatgptpy
+# The bot; job-queue for the reminders (portalbot.py: JobQueue, APScheduler).
+python-telegram-bot[job-queue]
