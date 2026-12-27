@@ -15,7 +15,10 @@ RUN python -m pip install --no-cache-dir -U pip wheel
 
 COPY ./requirements.txt /tmp/
 
-RUN python -OO -m pip wheel --no-cache-dir --wheel-dir=/tmp/wheels -r /tmp/requirements.txt 
+# requirements.txt lists every package with its hashes (pip-compile, README.md): exactly those
+# files, nothing else.
+RUN python -OO -m pip wheel --no-cache-dir --require-hashes --no-deps --wheel-dir=/tmp/wheels \
+    -r /tmp/requirements.txt
 
 FROM base
 
@@ -26,7 +29,7 @@ ADD ./config.env /app/config.env
 
 WORKDIR /app/src
 
-RUN python -m pip install --no-cache --no-index /tmp/wheels/* && \
+RUN python -m pip install --no-cache --no-index --no-deps /tmp/wheels/* && \
     rm -rf /tmp/wheels
 
 ENV APP_RUN_MODE=PROD

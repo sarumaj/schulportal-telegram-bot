@@ -22,10 +22,22 @@ jobs:
       uses: https://github.com/actions/setup-python@v7
       with:
         python-version: '3.15'
+    # requirements.txt is pip-compile's output from requirements.in (README.md, Dependencies):
+    # compiled again, by the same pip-tools, it must not change. pip-compile keeps the pins of the
+    # existing file, so this fails only where requirements.in and requirements.txt disagree.
+    - name: requirements.txt is up to date
+      run: |
+        python -m venv /tmp/pip-tools
+        /tmp/pip-tools/bin/pip install -q pip==26.3 pip-tools==7.7.0
+        /tmp/pip-tools/bin/pip-compile -q --generate-hashes --strip-extras --allow-unsafe \
+          --output-file=requirements.txt requirements.in
+        git diff --exit-code requirements.txt
+    # As the image installs them: these files, by their hashes, nothing else.
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
+        pip install --require-hashes --no-deps -r requirements.txt
+        pip check
     - name: Compile the modules
       run: python -m compileall -q src
     # config.py reads its settings when imported: stand-ins here, and an empty config.env
