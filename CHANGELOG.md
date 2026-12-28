@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+<!-- markdownlint-disable MD013 -->
+
+## 0.0.15 - 2026-12-28
+
+### Dependencies
+
+- compile requirements.txt from requirements.in with pip-compile, with hashes
+- update dependency apscheduler to v3.11.4
+- update dependency soupsieve to v4.1.6
+
 ## 0.0.14 - 2026-12-21
 
 ### Dependencies
